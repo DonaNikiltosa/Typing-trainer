@@ -1,0 +1,151 @@
+:root {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --text: #222222;
+  --text-muted: #888888;
+  --accent: #4caf50;
+  --error: #e53935;
+  --current-bg: #e0e0e0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 720px;
+  width: 100%;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.app__header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.app__header h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* --- Метрики --- */
+.metrics {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.metric {
+  flex: 1;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric__label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric__value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* --- Зона печати --- */
+.typing {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  min-height: 120px;
+}
+
+.text {
+  font-family: "SF Mono", Consolas, "Courier New", monospace;
+  font-size: 18px;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  user-select: none;
+  word-break: break-word;
+}
+
+.text .char--correct {
+  color: var(--accent);
+}
+
+.text .char--incorrect {
+  color: var(--error);
+  text-decoration: underline;
+}
+
+.text .char--current {
+  background: var(--current-bg);
+  border-radius: 2px;
+}
+
+/* --- Экран результата --- */
+.result {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.result h2 {
+  margin-bottom: 12px;
+}
+
+.result p {
+  margin-bottom: 6px;
+}
+
+/* --- Кнопка --- */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажёр печати</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>Тренажёр печати</h1>
+      <p class="hint">Начни печатать, чтобы запустить таймер</p>
+    </header>
+
+    <section class="metrics">
+      <div class="metric">
+        <span class="metric__label">WPM</span>
+        <span class="metric__value" id="wpm">0</span>
+      </div>
+      <div class="metric">
+        <span class="metric__label">Точность</span>
+        <span class="metric__value" id="accuracy">100%</span>
+      </div>
+      <div class="metric">
+        <span class="metric__label">Время</span>
+        <span class="metric__value" id="time">0.0с</span>
+      </div>
+    </section>
+
+    <section class="typing">
+      <div class="text" id="text-display"></div>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <h2>Готово!</h2>
+      <p>WPM: <strong id="result-wpm">0</strong></p>
+      <p>Точность: <strong id="result-accuracy">100%</strong></p>
+      <p>Время: <strong id="result-time">0.0с</strong></p>
+    </section>
+
+    <button class="btn" id="restart-btn" type="button">Заново</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
