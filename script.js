@@ -8,20 +8,19 @@ const textTyping = [
     "На столе лежит книга. ",
     "Пора начинать работу. ",
     "Вечер. Город. Огни. ",
-    "Мама мыла раму.",
+    "Мама мыла раму. ",
 ];
 
-const typing = document.querySelector(".typing");
 const textDisplay = document.querySelector("#text-display");
-let indexChar = 0;
 
-textTyping.forEach(text => {
-    const char = text.split("").map(char => {
-        const span = document.createElement("span");
-        span.classList.add("char");
-        span.textContent = char;
-        return span;
-        }      
-    );
-    textDisplay.append(...char);
+const random = Math.floor(Math.random() * textTyping.length);
+const randomText = textTyping[random];
+
+const spans = randomText .split("").map(char => {
+    const span = document.createElement("span");
+    span.classList.add("char");
+    span.textContent = char;
+    return span;
 });
+
+textDisplay.append(...spans);
