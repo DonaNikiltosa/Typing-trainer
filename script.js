@@ -13,6 +13,8 @@ const textTyping = [
 
 const textDisplay = document.querySelector("#text-display");
 const time = document.querySelector("#time");
+const wpm = document.querySelector("#wpm");
+const accuracy = document.querySelector("#accuracy");
 
 const random = Math.floor(Math.random() * textTyping.length);
 const randomText = textTyping[random];
@@ -28,10 +30,13 @@ textDisplay.append(...spans);
 textDisplay.querySelector(".char").classList.add("char--current");
 
 let currentIndex = 0;
-let seconds = 0;
+let second = 0;
 
-let isTimerRunning = false;
-let timerId = null;
+let isReading = false;
+let taimerId = null;
+
+let correctChars = 0;
+let incorrectChars = 0
 
 document.addEventListener("keydown", (e) => {
     if(e.key === " ") e.preventDefault();
@@ -53,13 +58,18 @@ document.addEventListener("keydown", (e) => {
 
     if(e.key.length !== 1) return;
 
-    if (!isTimerRunning) {
-        isTimerRunning = true;
+    if(!isReading) {
+        isReading = true;
 
-        timerId = setInterval(() => { 
-        seconds++;
-        time.textContent = `${seconds}с`;
-     }, 1000);
+        taimerId = setInterval(() => {
+            second++;
+            time.textContent = `${second}с`;
+
+            wpm.textContent = Math.round((correctChars / 5) / (second / 60));
+
+            const totalTyped = correctChars + incorrectChars;
+            accuracy.textContent = `${Math.round((correctChars / totalTyped) * 100)}%`;
+        }, 1000);
     }
 
     const currentSpan = spans[currentIndex];
@@ -67,16 +77,26 @@ document.addEventListener("keydown", (e) => {
 
     if(e.key === currentSpan.textContent) {
         currentSpan.classList.add("char--correct");
-    } else {
+        correctChars++;
+    }else {
         currentSpan.classList.add("char--incorrect");
+        incorrectChars++;
     }
 
     currentSpan.classList.remove("char--current");
     currentIndex++;
 
-    if (currentIndex === spans.length) clearInterval(timerId);
+    if (currentIndex === spans.length) {
+    clearInterval(taimerId);
+
+    const finalSeconds = second || 1;
+    wpm.textContent = Math.round((correctChars / 5) / (finalSeconds / 60));
+
+    const totalTyped = correctChars + incorrectChars;
+    accuracy.textContent = `${Math.round((correctChars / totalTyped) * 100)}%`;
+}
 
     if(spans[currentIndex]) {
-        spans[currentIndex].classList.add("char--current");
+            spans[currentIndex].classList.add("char--current");
     }
 });
