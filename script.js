@@ -1,25 +1,56 @@
 const textTyping = [
-    "Сегодня хорошая погода для прогулки в парке.", 
-    "Утром я пью кофе и читаю новости.", 
-    "В лесу растут высокие сосны и пушистые ели.",
-    "Программирование — это интересно и полезно.",
-    "Мой брат любит играть в футбол по выходным.",
-    "За окном идёт снег, и всё вокруг белое.",
-    "В магазине на углу продают свежий хлеб.",
-    "Учиться новому всегда полезно и важно.",
-    "Летом мы ездили на море и много купались.",
-    "Каждое утро я делаю зарядку и бегаю в парке.",
+    "Ранним утром, когда солнце только начинает подниматься над горизонтом, воздух становится особенно свежим и чистым.", 
+    "В небольшом кафе на углу улицы всегда пахнет свежим хлебом, и туда приходят люди за чашкой горячего кофе.", 
+    "Мой сосед по лестничной площадке держит большого рыжего кота, который любит сидеть на подоконнике и смотреть на голубей.",
+    "Если внимательно слушать, можно услышать, как за окном шумит ветер, шелестят листья и где-то далеко лает собака.",
+    "В выходные мы обычно выбираемся за город, гуляем по лесу, собираем грибы и возвращаемся домой уставшими, но довольными.",
+    "Программирование учит не только писать код, но и разбивать большую задачу на маленькие шаги и терпеливо их решать.",
+    "В детстве я любил проводить летние каникулы у бабушки в деревне, где было много свободного времени и совсем не было интернета.",
+    "Когда наступает вечер, город зажигает огни, и улицы наполняются людьми, которые спешат домой после долгого рабочего дня.",
 ];
 
 const textDisplay = document.querySelector("#text-display");
 const time = document.querySelector("#time");
 const wpm = document.querySelector("#wpm");
 const accuracy = document.querySelector("#accuracy");
+const result = document.querySelector("#result");
+const resultWpm = document.querySelector("#result-wpm");
+const resultAccuracy = document.querySelector("#result-accuracy");
+const resultTime = document.querySelector("#result-time");
+const restartBtn = document.querySelector("#restart-btn");
 
-const random = Math.floor(Math.random() * textTyping.length);
-const randomText = textTyping[random];
+let currentIndex = 0;
+let seconds = 0;
 
-const spans = randomText.split("").map(char => {
+let isTaimerReading = false;
+let taimerId = null;
+
+let correctChar = 0;
+let incorrectChar = 0;
+
+function initGame() {
+    clearInterval(taimerId);
+
+    currentIndex = 0;
+    seconds = 0;
+
+    isTaimerReading = false;
+    taimerId = null;
+
+    correctChar = 0;
+    incorrectChar = 0;
+
+    textDisplay.innerHTML = "";
+
+    wpm.textContent = "0";
+    accuracy.textContent = "100%";
+    time.textContent = "0.0с";
+    result.hidden = true;
+
+    const random = Math.floor(Math.random() * textTyping.length);
+    const randomText = textTyping[random];
+
+    const spans = randomText.split("").map(char => {
     const span = document.createElement("span");
     span.classList.add("char");
     span.textContent = char;
@@ -28,17 +59,10 @@ const spans = randomText.split("").map(char => {
 
 textDisplay.append(...spans);
 textDisplay.querySelector(".char").classList.add("char--current");
-
-let currentIndex = 0;
-let second = 0;
-
-let isReading = false;
-let taimerId = null;
-
-let correctChars = 0;
-let incorrectChars = 0
+}
 
 document.addEventListener("keydown", (e) => {
+    if (!result.hidden) return;
     if(e.key === " ") e.preventDefault();
 
     const spans = document.querySelectorAll(".char");
@@ -56,19 +80,19 @@ document.addEventListener("keydown", (e) => {
         return;
     }
 
-    if(e.key.length !== 1) return;
+    if(e.key.length !==1) return;
 
-    if(!isReading) {
-        isReading = true;
+    if(!isTaimerReading) {
+        isTaimerReading = true;
 
         taimerId = setInterval(() => {
-            second++;
-            time.textContent = `${second}с`;
+            seconds++;
+            time.textContent = `${seconds}с`;
 
-            wpm.textContent = Math.round((correctChars / 5) / (second / 60));
+            const allChar = correctChar + incorrectChar;
 
-            const totalTyped = correctChars + incorrectChars;
-            accuracy.textContent = `${Math.round((correctChars / totalTyped) * 100)}%`;
+            wpm.textContent = Math.round((correctChar / 5) / (seconds / 60));
+            accuracy.textContent = `${Math.round((correctChar / allChar) * 100)}%`;
         }, 1000);
     }
 
@@ -77,26 +101,38 @@ document.addEventListener("keydown", (e) => {
 
     if(e.key === currentSpan.textContent) {
         currentSpan.classList.add("char--correct");
-        correctChars++;
+        correctChar++;
     }else {
         currentSpan.classList.add("char--incorrect");
-        incorrectChars++;
+        incorrectChar++;
     }
 
     currentSpan.classList.remove("char--current");
     currentIndex++;
 
-    if (currentIndex === spans.length) {
-    clearInterval(taimerId);
+    if(currentIndex === spans.length) {
+        clearInterval(taimerId);
+        
+        const allChar = correctChar + incorrectChar;
+        let allSeconds = seconds || 1;
 
-    const finalSeconds = second || 1;
-    wpm.textContent = Math.round((correctChars / 5) / (finalSeconds / 60));
+        wpm.textContent = Math.round((correctChar / 5) / (allSeconds / 60));
+        accuracy.textContent = `${Math.round((correctChar / allChar) * 100)}%`;
 
-    const totalTyped = correctChars + incorrectChars;
-    accuracy.textContent = `${Math.round((correctChars / totalTyped) * 100)}%`;
-}
+        resultWpm.textContent = wpm.textContent;
+        resultAccuracy.textContent = accuracy.textContent;
+        resultTime.textContent = `${allSeconds}с`;
+        result.hidden = false;
+    };
 
     if(spans[currentIndex]) {
-            spans[currentIndex].classList.add("char--current");
+        spans[currentIndex].classList.add("char--current");
     }
 });
+
+restartBtn.addEventListener("click", () => {
+    initGame();
+    restartBtn.blur();
+});
+
+initGame();
